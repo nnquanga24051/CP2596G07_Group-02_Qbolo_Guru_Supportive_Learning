@@ -1,0 +1,18 @@
+# <type>(<scope>): <mô tả ngắn gọn bằng tiếng Việt hoặc tiếng Anh (tối thiểu 3 ký tự)>
+#
+# Ví dụ:
+#   feat(assignment): them chuc nang dang bai tap cho giang vien
+#   fix(submission): sua loi tai file nop theo roll number
+#   docs(readme): cap nhat huong dan khoi chay du an
+#
+# Các <type> hợp lệ:
+#   feat     : Thêm tính năng mới
+#   fix      : Sửa lỗi
+#   docs     : Cập nhật tài liệu
+#   style    : Định dạng code (không đổi logic)
+#   refactor : Tái cấu trúc code
+#   test     : Bổ sung / sửa unit & integration test
+#   chore    : Cấu hình, bảo trì, cập nhật dependency
+#   ci       : Cấu hình GitHub Actions / CI
+#
+# Các <scope> gợi ý: auth, dashboard, user, academic, assignment, submission, grade, feedback, faq, shared, config

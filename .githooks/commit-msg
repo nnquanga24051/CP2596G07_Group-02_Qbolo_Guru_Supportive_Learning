@@ -1,0 +1,27 @@
+#!/usr/bin/env sh
+# Kiểm tra commit message theo chuẩn Conventional Commits
+
+COMMIT_MSG_FILE="$1"
+FIRST_LINE="$(head -n 1 "$COMMIT_MSG_FILE" | tr -d '\r')"
+
+# Bỏ qua commit merge hoặc revert tự động
+case "$FIRST_LINE" in
+  Merge\ *|Revert\ *|Initial\ commit*)
+    exit 0
+    ;;
+esac
+
+PATTERN='^(feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)(\([a-z0-9_-]+\))?!?: .{3,}$'
+
+if ! printf '%s\n' "$FIRST_LINE" | grep -Eq "$PATTERN"; then
+  echo ""
+  echo "[COMMIT REJECTED] Commit message chua dung chuan Conventional Commits:"
+  echo "  Nhan duoc: $FIRST_LINE"
+  echo "  Dinh dang dung: <type>(<scope>): <mo ta >= 3 ky tu>"
+  echo "  Vi du: feat(assignment): them trang danh sach bai tap"
+  echo "  Type hop le: feat, fix, docs, style, refactor, perf, test, build, ci, chore, revert"
+  echo ""
+  exit 1
+fi
+
+exit 0

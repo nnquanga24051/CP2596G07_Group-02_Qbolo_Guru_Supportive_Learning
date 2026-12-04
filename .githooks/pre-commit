@@ -1,0 +1,28 @@
+#!/usr/bin/env sh
+# Chặn commit nhầm thư mục build, file upload thử nghiệm hoặc file nhạy cảm
+
+STAGED_FILES="$(git diff --cached --name-only --diff-filter=ACM)"
+
+if [ -z "$STAGED_FILES" ]; then
+  exit 0
+fi
+
+for FILE in $STAGED_FILES; do
+  case "$FILE" in
+    target/*|*/target/*|upload/*|*/upload/*|.env|.env.*)
+      echo "[PRE-COMMIT BLOCKED] Khong duoc commit file tam/build/nhay cam: $FILE"
+      exit 1
+      ;;
+  esac
+
+  if [ -f "$FILE" ]; then
+    SIZE_BYTES="$(wc -c < "$FILE" | tr -d ' ')"
+    # Chặn file > 10MB (10485760 bytes)
+    if [ "$SIZE_BYTES" -gt 10485760 ]; then
+      echo "[PRE-COMMIT BLOCKED] File vuot qua 10MB ($SIZE_BYTES bytes): $FILE"
+      exit 1
+    fi
+  fi
+done
+
+exit 0

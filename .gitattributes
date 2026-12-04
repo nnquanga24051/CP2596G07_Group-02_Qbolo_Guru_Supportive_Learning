@@ -1,0 +1,25 @@
+# Chuẩn hóa kết thúc dòng (line endings) đồng bộ giữa Windows và Linux/macOS
+* text=auto eol=lf
+
+# Script chạy trên Linux/macOS & Git Hooks bắt buộc LF
+qbolo-guru/mvnw text eol=lf
+.githooks/* text eol=lf
+*.sh text eol=lf
+
+# Script Windows dùng CRLF
+*.cmd text eol=crlf
+*.bat text eol=crlf
+
+# Đánh dấu các file nhị phân để Git không chuyển đổi nội dung
+*.jar binary
+*.war binary
+*.doc binary
+*.docx binary
+*.pdf binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.woff2 binary

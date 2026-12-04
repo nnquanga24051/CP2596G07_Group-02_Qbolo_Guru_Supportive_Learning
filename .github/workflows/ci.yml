@@ -1,0 +1,49 @@
+name: Qbolo Guru CI
+
+on:
+  push:
+    branches: [ main, develop, devolop ]
+  pull_request:
+    branches: [ main, develop, devolop ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    services:
+      mariadb:
+        image: mariadb:10.4
+        env:
+          MARIADB_ALLOW_EMPTY_ROOT_PASSWORD: "yes"
+          MARIADB_DATABASE: qbolo_db
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h localhost --silent"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=5
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: "21"
+          distribution: "temurin"
+          cache: "maven"
+          cache-dependency-path: qbolo-guru/pom.xml
+
+      - name: Grant execute permission for Maven Wrapper
+        working-directory: qbolo-guru
+        run: chmod +x mvnw
+
+      - name: Run tests with Maven
+        working-directory: qbolo-guru
+        run: ./mvnw -B test
+
+      - name: Build package
+        working-directory: qbolo-guru
+        run: ./mvnw -B -DskipTests package

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Qbolo Guru — Trang chạy thử</title>
+  <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" th:href="@{/}" th:text="${applicationName}">qbolo-guru</a>
+      <nav aria-label="Điều hướng chính">
+        <a class="nav-link" th:href="@{/login}">Đăng nhập thử</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <section class="card">
+      <h1>Môi trường chạy thử đã sẵn sàng</h1>
+      <p class="lead">
+        Spring Boot, Thymeleaf và cấu hình bảo mật cơ bản đang hoạt động bình thường.
+      </p>
+    </section>
+
+    <section class="card" aria-labelledby="status-heading">
+      <h2 id="status-heading">Thông tin cấu hình hiện tại</h2>
+      <dl class="info-list">
+        <div class="info-row">
+          <dt>Ứng dụng</dt>
+          <dd><code th:text="${applicationName}">qbolo-guru</code></dd>
+        </div>
+        <div class="info-row">
+          <dt>Cổng máy chủ</dt>
+          <dd><code th:text="${serverPort}">8081</code></dd>
+        </div>
+        <div class="info-row">
+          <dt>Kết nối CSDL</dt>
+          <dd>
+            <span th:if="${dbConnected}" class="status-badge is-ok">
+              <span aria-hidden="true">✔</span>
+              <span>Đã kết nối</span>
+            </span>
+            <span th:unless="${dbConnected}" class="status-badge is-error">
+              <span aria-hidden="true">✖</span>
+              <span>Chưa kết nối</span>
+            </span>
+          </dd>
+        </div>
+        <div class="info-row">
+          <dt>Database</dt>
+          <dd><code th:text="${dbCatalog}">qbolo_db</code></dd>
+        </div>
+        <div class="info-row">
+          <dt>Phiên bản DB</dt>
+          <dd><code th:text="${dbProduct}">MySQL / MariaDB</code></dd>
+        </div>
+        <div class="info-row">
+          <dt>Thư mục upload</dt>
+          <dd><code th:text="${uploadDir}">upload</code></dd>
+        </div>
+      </dl>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    Qbolo Guru Supportive Learning — Trang kiểm thử khởi tạo dự án
+  </footer>
+</body>
+</html>
